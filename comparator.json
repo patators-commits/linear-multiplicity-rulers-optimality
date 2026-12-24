@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LinearMultiplicityRulers.lm_diameter_ge_gap_bound",
+    "LinearMultiplicityRulers.lm_diameter_attains_gap_bound_le_28",
+    "LinearMultiplicityRulers.optimal_lm_le_28"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

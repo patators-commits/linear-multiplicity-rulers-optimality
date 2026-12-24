@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Unconditional Adjacent-Gap Diameter Lower Bound and Small-Order Optimality for Linear-Multiplicity Rulers"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
+    establishing the universal adjacent-gap diameter lower bound gapLowerBound(n) <= max(A)
+    for all n-mark linear-multiplicity rulers (LM-rulers, where each positive difference d
+    occurs at most d - 1 times; Gupta and O'Bryant, arXiv:2605.14229, Problem 7; OEIS A392517)
+    across all n >= 1 via discrete Fenchel-type deficit-penalty duality on ordered mark
+    embeddings, together with explicit kernel-verified optimal LM-rulers and combined global
+    optimality OptimalLM(n) for all 1 <= n <= 28 (diameters up to L = 160).
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B75", "05B10", "11B13"]
+
+sources:
+  - title: "Optimal Diameters of High Multiplicity g-Golomb Rulers"
+    authors:
+      - "Anant Gupta"
+      - "Kevin O'Bryant"
+    id: "https://arxiv.org/abs/2605.14229"
+    type: "paper"
+    location: "arXiv:2605.14229v2 [math.NT], Sections 5.1 and 7 (Problem 7)"
+    relationship: "independently-proves"
+    note: >-
+      Formalizes the unconditional adjacent-gap diameter lower bound gapLowerBound(n) <= A.sup id
+      for all n >= 1 (stated in Section 5.1 and left unformalized in FormalConjectures) and
+      independently constructs and certifies explicit optimal witnesses for 1 <= n <= 28.
+    author_endorsement: "not-contacted"
+  - title: "OEIS Sequence A392517"
+    authors:
+      - "Anant Gupta"
+      - "Kevin O'Bryant"
+    id: "https://oeis.org/A392517"
+    type: "web post"
+    location: "The On-Line Encyclopedia of Integer Sequences, A392517"
+    relationship: "background"
+    note: "Records the adjacent-gap lower bound sequence for linear-multiplicity rulers."
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2605.14229/LinearMultiplicityRulers.lean"
+    relationship: "adapts"
+    note: >-
+      Uses the exact upstream definitions differenceCount, IsLMRuler, and gapLowerBound, and
+      formalizes the universal lower bound lm_diameter_ge_gap_bound (not present as a theorem
+      in the upstream file) alongside explicit optimal witnesses for 1 <= n <= 28.
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000067"
+    relationship: "other"
+    note: >-
+      Brown's registered formalization proves existence/attainment (lm_diameter_attains_gap_bound)
+      for all n >= 1; our repository complements it by proving the universal converse lower bound
+      gapLowerBound(n) <= A.sup id for all n >= 1 (confirming global diameter optimality) and
+      providing explicit CP-SAT optimal ruler tables for 1 <= n <= 28.
+
+status:
+  scope: >-
+    Unconditionally proves the universal lower bound lm_diameter_ge_gap_bound for all n >= 1
+    and explicit attainment + global optimality (optimal_lm_le_28) for 1 <= n <= 28 with zero
+    sorry, zero native_decide, and only standard Lean axioms. Attainment for arbitrary n > 28
+    is not re-proved in this repository (see PALOMAR-2026-12-21-000067 for general attainment).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+      framework: "Cross-Architecture Adversarial Falsification & Quantifier Audit Protocol + Google Antigravity"
+      tool_setup: >-
+        OR-Tools CP-SAT constraint solver discovering explicit zero-defect LM-rulers for
+        1 <= n <= 28 (up to L = 160 in 10.47 s) paired with Lean 4.37.1 + Mathlib v4.37.1
+        formalization of deficit-penalty duality (gapPrefix_sum_duality) and kernel decide
+        certificates (zero sorry, zero native_decide).
+      cost:
+        wall_time: "2 hours"
+        spend_usd: "subscription-based"
+        hardware: "Linux 64 GB verification node + Windows workstation"
+      prompting_notes: >-
+        Replaced subset-enumeration lower bounds by a telescoping adjacent-gap penalty duality
+        identity M * m <= sum(g_i) + gapPenalty(M), yielding an elementary universal proof for all n >= 1.
+  spend_usd: "subscription-based"
+  notes: >-
+    Research directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704),
+    with complete machine-checked proofs in Lean 4.37.1 + Mathlib v4.37.1.
+
+fidelity:
+  divergences: >-
+    None on shared definitions: differenceCount, IsLMRuler, and gapLowerBound match
+    FormalConjectures/Arxiv/2605.14229/LinearMultiplicityRulers.lean character-for-character.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Self-assessed by Aleksei Voskresenskii prior to submission: verified exact definitional
+    identity with FormalConjectures/Arxiv/2605.14229/LinearMultiplicityRulers.lean, cross-checked
+    existing Palomar coverage (citing PALOMAR-2026-12-21-000067), and verified replay via lake comparator.
+
+alignment:
+  namespace: "LinearMultiplicityRulers"
+  statements:
+    - source: "Universal adjacent-gap diameter lower bound for all n >= 1 (Gupta-O'Bryant Section 5.1)"
+      lean: "LinearMultiplicityRulers.lm_diameter_ge_gap_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Proves gapLowerBound n <= A.sup id for every n >= 1 and every n-mark LM-ruler A."
+    - source: "Explicit attainment of gapLowerBound n for all 1 <= n <= 28"
+      lean: "LinearMultiplicityRulers.lm_diameter_attains_gap_bound_le_28"
+      module: "Solution"
+      status: "proved"
+      note: "Exhibits and kernel-verifies 28 explicit optimal LM-rulers up to diameter L = 160."
+    - source: "Combined existence and global diameter optimality OptimalLM(n) for 1 <= n <= 28"
+      lean: "LinearMultiplicityRulers.optimal_lm_le_28"
+      module: "Solution"
+      status: "proved"
+      note: "Combines universal lower bound and explicit attainment for 1 <= n <= 28."
+
+acknowledgements: >-
+  Anant Gupta and Kevin O'Bryant for introducing LM-rulers (arXiv:2605.14229, OEIS A392517),
+  the Google DeepMind Formal Conjectures authors, and the Lean 4, Mathlib4,
+  leanprover/comparator, and Palomar Registry maintainers.
