@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "FwzK4WalshCocycleBarrier",
+ "name": "LinearMultiplicityRulers",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

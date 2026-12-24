@@ -3,7 +3,7 @@
  "packages":
  [{"type": "path",
    "scope": "",
-   "name": "FwzK4WalshCocycleBarrier",
+   "name": "LinearMultiplicityRulers",
    "manifestFile": "lake-manifest.json",
    "inherited": false,
    "dir": "../",
