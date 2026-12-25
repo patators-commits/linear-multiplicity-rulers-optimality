@@ -1,0 +1,36 @@
+{
+  "title": "Unconditional Adjacent-Gap Diameter Lower Bound and Small-Order Optimality for Linear-Multiplicity Rulers",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) establishing the universal adjacent-gap diameter lower bound gapLowerBound(n) &lt;= max(A) for all n-mark linear-multiplicity rulers (LM-rulers, where each positive difference d occurs at most d - 1 times; Gupta and O&#x27;Bryant, arXiv:2605.14229, Problem 7; OEIS A392517) across all n &gt;= 1 via discrete Fenchel-type deficit-penalty duality on ordered mark embeddings, together with explicit kernel-verified optimal LM-rulers and combined global optimality OptimalLM(n) for all 1 &lt;= n &lt;= 28 (diameters up to L = 160).</p><p>Verified in Lean 4.37.1 + Mathlib v4.37.1 with zero <code>sorry</code> and zero <code>native_decide</code> across three independent Lean 4 kernels (<code>Lean v4.37.1</code>, <code>con-ron</code>, and <code>NanoDa</code>) via <code>lake comparator</code>, connected to the Action Sufficiency formal research program (<a href=\"https://doi.org/10.5281/zenodo.25601139\">doi:10.5281/zenodo.25601139</a>).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "Action Sufficiency Theory",
+    "math.NT",
+    "math.CO",
+    "MSC 11B75",
+    "MSC 05B10",
+    "MSC 11B13"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/linear-multiplicity-rulers-optimality",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
